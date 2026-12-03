@@ -69,8 +69,8 @@ pipeline {
                         file(credentialsId: 'backend-sample', variable: 'ENV_FILE')
                     ]) {
                         sh '''
-                            scp -o StrictHostKeyChecking=no "$ENV_FILE" ubuntu@3.110.178.129 :/home/ubuntu/Backend/.env
-                            ssh -o StrictHostKeyChecking=no ubuntu@3.110.178.129  "chmod 600 /home/ubuntu/Backend/.env"
+                            scp -o StrictHostKeyChecking=no "$ENV_FILE" ubuntu@3.110.178.129:/home/ubuntu/Backend/.env
+                            ssh -o StrictHostKeyChecking=no ubuntu@3.110.178.129 "chmod 600 /home/ubuntu/Backend/.env"
                         '''
                     }
                 }
