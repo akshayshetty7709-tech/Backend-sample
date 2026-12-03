@@ -1,0 +1,8 @@
+services:
+  backend:
+    build: .
+    container_name: hrms-backend
+    env_file: .env          # file copied by the "Add Environment File" stage
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

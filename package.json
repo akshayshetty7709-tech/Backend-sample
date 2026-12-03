@@ -1,0 +1,11 @@
+{
+  "name": "hrms-backend-sample",
+  "version": "1.0.0",
+  "description": "Sample HRMS backend to validate the Jenkins + SonarQube + Docker Compose pipeline",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT"
+}
