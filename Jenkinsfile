@@ -13,7 +13,7 @@ pipeline {
                     sh '''
                       rm -rf sonar-src
                       GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=no" \
-                      git clone -b dev-testing https://github.com/akshayshetty7709-tech/Backend-sample.git sonar-src
+                      git clone -b devops-testing https://github.com/akshayshetty7709-tech/Backend-sample.git sonar-src
                     '''
                 }
             }
@@ -55,7 +55,7 @@ pipeline {
                       ssh -A -o StrictHostKeyChecking=no ubuntu@3.110.178.129  "
                       set -e
                       rm -rf /home/ubuntu/Backend
-                      git clone -b dev-testing https://github.com/akshayshetty7709-tech/Backend-sample.git /home/ubuntu/Backend
+                      git clone -b devops-testing https://github.com/akshayshetty7709-tech/Backend-sample.git /home/ubuntu/Backend
                       "
                     '''
                 }
