@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Checkout for Sonar Scan') {
             steps {
-                sshagent(['hrms-dev-key']) {
+                sshagent(['backend-sample-key']) {
                     sh '''
                       rm -rf sonar-src
                       GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=no" \
