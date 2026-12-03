@@ -79,7 +79,7 @@ pipeline {
 
         stage('Deploy with Docker Compose') {
             steps {
-                sshagent(['backend-sample']) {
+                sshagent(['backend-sample-key']) {
                     sh '''
                       ssh -A -o StrictHostKeyChecking=no ubuntu@3.110.178.129  "
                             set -e && \
