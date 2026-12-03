@@ -84,9 +84,9 @@ pipeline {
                       ssh -A -o StrictHostKeyChecking=no ubuntu@3.110.178.129  "
                             set -e && \
                             cd /home/ubuntu/Backend && \
-                            docker-compose down || true && \
+                            docker compose down || true && \
                             docker system prune -f && \
-                            docker-compose up --build -d
+                            docker compose up --build -d
                         "
                     '''
                 }
