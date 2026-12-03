@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        SONAR_PROJECT_KEY = 'hrms-backend'
-        SONAR_PROJECT_NAME = 'HRMS Backend'
+        SONAR_PROJECT_KEY = 'backend-sample'
+        SONAR_PROJECT_NAME = 'backend-sample'
     }
 
     stages {
@@ -13,7 +13,7 @@ pipeline {
                     sh '''
                       rm -rf sonar-src
                       GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=no" \
-                      git clone -b dev-testing git@github.com:HRMsOwn/Backend.git sonar-src
+                      git clone -b dev-testing https://github.com/akshayshetty7709-tech/Backend-sample.git sonar-src
                     '''
                 }
             }
@@ -50,12 +50,12 @@ pipeline {
 
         stage('Clone Repository') {
             steps {
-                sshagent(['hrms-dev-key']) {
+                sshagent(['backend-sample-key']) {
                     sh '''
-                      ssh -A -o StrictHostKeyChecking=no ubuntu@3.220.205.180 "
+                      ssh -A -o StrictHostKeyChecking=no ubuntu@3.110.178.129  "
                       set -e
                       rm -rf /home/ubuntu/Backend
-                      git clone -b dev-testing git@github.com:HRMsOwn/Backend.git /home/ubuntu/Backend
+                      git clone -b dev-testing https://github.com/akshayshetty7709-tech/Backend-sample.git /home/ubuntu/Backend
                       "
                     '''
                 }
@@ -64,13 +64,13 @@ pipeline {
 
         stage('Add Environment File') {
             steps {
-                sshagent(['hrms-dev-key']) {
+                sshagent(['backend-sample-key']) {
                     withCredentials([
-                        file(credentialsId: 'env-hrms', variable: 'ENV_FILE')
+                        file(credentialsId: 'backend-sample', variable: 'ENV_FILE')
                     ]) {
                         sh '''
-                            scp -o StrictHostKeyChecking=no "$ENV_FILE" ubuntu@3.220.205.180:/home/ubuntu/Backend/.env
-                            ssh -o StrictHostKeyChecking=no ubuntu@3.220.205.180 "chmod 600 /home/ubuntu/Backend/.env"
+                            scp -o StrictHostKeyChecking=no "$ENV_FILE" ubuntu@3.110.178.129 :/home/ubuntu/Backend/.env
+                            ssh -o StrictHostKeyChecking=no ubuntu@3.110.178.129  "chmod 600 /home/ubuntu/Backend/.env"
                         '''
                     }
                 }
@@ -79,9 +79,9 @@ pipeline {
 
         stage('Deploy with Docker Compose') {
             steps {
-                sshagent(['hrms-dev-key']) {
+                sshagent(['backend-sample']) {
                     sh '''
-                      ssh -A -o StrictHostKeyChecking=no ubuntu@3.220.205.180 "
+                      ssh -A -o StrictHostKeyChecking=no ubuntu@3.110.178.129  "
                             set -e && \
                             cd /home/ubuntu/Backend && \
                             docker-compose down || true && \
