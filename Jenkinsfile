@@ -13,13 +13,13 @@ pipeline {
                     sh '''
                       rm -rf sonar-src
                       GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=no" \
-                      git clone -b devops-testing https://github.com/akshayshetty7709-tech/Backend-sample.git sonar-src
+                      git clone -b adding/Harbor https://github.com/akshayshetty7709-tech/Backend-sample.git sonar-src
                     '''
                 }
             }
         }
 
-        stage('SonarQube Analysis') {
+       stage('SonarQube Analysis') {
             steps {
                 dir('sonar-src') {
                     script {
@@ -47,21 +47,6 @@ pipeline {
                 }
             }
         }
-
-        stage('Clone Repository') {
-            steps {
-                sshagent(['backend-sample-key']) {
-                    sh '''
-                      ssh -A -o StrictHostKeyChecking=no ubuntu@3.110.178.129  "
-                      set -e
-                      rm -rf /home/ubuntu/Backend
-                      git clone -b devops-testing https://github.com/akshayshetty7709-tech/Backend-sample.git /home/ubuntu/Backend
-                      "
-                    '''
-                }
-            }
-        }
-
         stage('Add Environment File') {
             steps {
                 sshagent(['backend-sample-key']) {
@@ -69,8 +54,8 @@ pipeline {
                         file(credentialsId: 'backend-sample', variable: 'ENV_FILE')
                     ]) {
                         sh '''
-                            scp -o StrictHostKeyChecking=no "$ENV_FILE" ubuntu@3.110.178.129:/home/ubuntu/Backend/.env
-                            ssh -o StrictHostKeyChecking=no ubuntu@3.110.178.129 "chmod 600 /home/ubuntu/Backend/.env"
+                            scp -o StrictHostKeyChecking=no "$ENV_FILE" ubuntu@52.66.201.222:/home/ubuntu/Backend/.env
+                            ssh -o StrictHostKeyChecking=no ubuntu@52.66.201.222 "chmod 600 /home/ubuntu/Backend/.env"
                         '''
                     }
                 }
@@ -79,14 +64,27 @@ pipeline {
 
         stage('Deploy with Docker Compose') {
             steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'harbor-creds',
+                    usernameVariable: 'H_USER',
+                    passwordVariable: 'H_PASS'
+                )]) {
                 sshagent(['backend-sample-key']) {
                     sh '''
-                      ssh -A -o StrictHostKeyChecking=no ubuntu@3.110.178.129  "
+                    echo "$H_PASS" | ssh -o StrictHostKeyChecking=no ubuntu@52.66.201.222  \
+                                "docker login 52.66.201.222  -u $H_USER --password-stdin"
+
+                      ssh -A -o StrictHostKeyChecking=no ubuntu@52.66.201.222  "
                             set -e && \
                             cd /home/ubuntu/Backend && \
                             docker compose down || true && \
                             docker system prune -f && \
                             docker compose up --build -d
+                             # Tag and push each image to Harbor
+                            HARBOR=18.117.17.214/backend-sample
+                            TAG=latest
+                            docker tag backend-backend:latest $HARBOR/backend:$TAG
+                            docker push $HARBOR/backend:$TAG
                         "
                     '''
                 }
@@ -94,9 +92,11 @@ pipeline {
         }
     }
 
+}
     post {
         always {
             sh 'rm -rf sonar-src || true'
         }
     }
 }
+
