@@ -19,7 +19,6 @@ pipeline {
             }
         }
 
- stages {
         stage('Checkout') {
             steps {
                 git branch: 'adding/Harbor',
