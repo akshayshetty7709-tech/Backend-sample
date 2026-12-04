@@ -1,7 +1,25 @@
 pipeline {
     agent any
 
+    environment {
+        SONAR_PROJECT_KEY = 'backend-sample'
+        SONAR_PROJECT_NAME = 'backend-sample'
+    }
+
     stages {
+        stage('Checkout for Sonar Scan') {
+            steps {
+                sshagent(['backend-sample-key']) {
+                    sh '''
+                      rm -rf sonar-src
+                      GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=no" \
+                      git clone -b adding/Harbor https://github.com/akshayshetty7709-tech/Backend-sample.git sonar-src
+                    '''
+                }
+            }
+        }
+
+ stages {
         stage('Checkout') {
             steps {
                 git branch: 'adding/Harbor',
