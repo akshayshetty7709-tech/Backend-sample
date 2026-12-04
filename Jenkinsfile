@@ -83,8 +83,8 @@ pipeline {
                             docker system prune -f && \
                             docker compose up --build -d
                              # Tag and push each image to Harbor
-                            docker tag backend-backend:latest \$HARBOR:\$TAG
-                            docker push \$HARBOR:\$TAG
+                            docker tag backend-backend:latest \$HARBOR/backend:\$TAG
+                            docker push \$HARBOR/backend:\$TAG
                         "
                     '''
                 }
