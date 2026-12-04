@@ -4,6 +4,8 @@ pipeline {
     environment {
         SONAR_PROJECT_KEY = 'backend-sample'
         SONAR_PROJECT_NAME = 'backend-sample'
+        HARBOR = '52.66.201.222/backend-sample'
+        TAG = 'latest'
     }
 
     stages {
@@ -81,8 +83,6 @@ pipeline {
                             docker system prune -f && \
                             docker compose up --build -d
                              # Tag and push each image to Harbor
-                            HARBOR=52.66.201.222/backend-sample
-                            TAG=latest
                             docker tag backend-backend:latest \$HARBOR/backend:\$TAG
                             docker push \$HARBOR/backend:\$TAG
                         "
