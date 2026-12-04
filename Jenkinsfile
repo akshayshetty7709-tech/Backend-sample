@@ -83,8 +83,8 @@ pipeline {
                              # Tag and push each image to Harbor
                             HARBOR=18.117.17.214/backend-sample
                             TAG=latest
-                            docker tag backend-backend:latest $HARBOR/backend:$TAG
-                            docker push $HARBOR/backend:$TAG
+                            docker tag backend-backend:latest $HARBOR/backend-backend:$TAG
+                            docker push $HARBOR/backend-backend:$TAG
                         "
                     '''
                 }
