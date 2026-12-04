@@ -19,13 +19,6 @@ pipeline {
             }
         }
 
-        stage('Checkout') {
-            steps {
-                git branch: 'adding/Harbor',
-                    url: 'https://github.com/akshayshetty7709-tech/Backend-sample.git'
-            }
-        }
-
        stage('SonarQube Analysis') {
             steps {
                 dir('sonar-src') {
@@ -98,7 +91,7 @@ pipeline {
             }
         }
     }
-}
+
 
     post {
         always {
