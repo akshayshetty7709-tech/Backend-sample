@@ -92,11 +92,11 @@ pipeline {
         }
     }
 
-
+}
     post {
         always {
             sh 'rm -rf sonar-src || true'
         }
     }
 }
-}
+
