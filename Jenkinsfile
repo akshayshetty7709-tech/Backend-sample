@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'adding/harbor',
+                git branch: 'adding/Harbor',
                     url: 'https://github.com/akshayshetty7709-tech/Backend-sample.git'
             }
         }
