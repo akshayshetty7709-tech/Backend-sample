@@ -84,7 +84,7 @@ pipeline {
                             HARBOR=18.117.17.214/backend-sample
                             TAG=latest
                             docker tag backend-backend:latest $HARBOR/backend:$TAG
-                            docker push $HARBOR/backed:$TAG
+                            docker push $HARBOR/backend:$TAG
                         "
                     '''
                 }
